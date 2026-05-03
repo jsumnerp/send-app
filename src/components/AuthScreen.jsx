@@ -25,7 +25,7 @@ export function AuthScreen({ onSignIn, onVerifyCode }) {
 
   const handleVerify = async (e) => {
     e.preventDefault()
-    if (code.length !== 6) return
+    if (code.length !== 8) return
     setSubmitting(true)
     setStatus({ type: null, msg: '' })
 
@@ -69,15 +69,15 @@ export function AuthScreen({ onSignIn, onVerifyCode }) {
               inputMode="numeric"
               pattern="[0-9]*"
               className="auth-input"
-              placeholder="6-digit code"
+              placeholder="8-digit code"
               value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              maxLength={6}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 8))}
+              maxLength={8}
               required
               autoComplete="one-time-code"
               autoFocus
             />
-            <button type="submit" className="auth-btn" disabled={submitting || code.length !== 6}>
+            <button type="submit" className="auth-btn" disabled={submitting || code.length !== 8}>
               {submitting ? 'Verifying…' : 'Verify Code'}
             </button>
             <button
