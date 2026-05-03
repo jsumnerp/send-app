@@ -22,7 +22,16 @@ export function useAuth() {
   const signIn = async (email) => {
     const { error } = await supabase.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: window.location.origin }
+      options: { shouldCreateUser: true }
+    })
+    return { error }
+  }
+
+  const verifyCode = async (email, token) => {
+    const { error } = await supabase.auth.verifyOtp({
+      email,
+      token,
+      type: 'email'
     })
     return { error }
   }
@@ -31,5 +40,5 @@ export function useAuth() {
     await supabase.auth.signOut()
   }
 
-  return { session, loading, signIn, signOut, user: session?.user ?? null }
+  return { session, loading, signIn, verifyCode, signOut, user: session?.user ?? null }
 }

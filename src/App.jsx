@@ -15,14 +15,14 @@ const TABS = [
 ]
 
 export default function App() {
-  const { session, loading: authLoading, signIn, signOut, user } = useAuth()
+  const { session, loading: authLoading, signIn, verifyCode, signOut, user } = useAuth()
 
   if (authLoading) {
     return <div className="loading-screen">Loading…</div>
   }
 
   if (!session) {
-    return <AuthScreen onSignIn={signIn} />
+    return <AuthScreen onSignIn={signIn} onVerifyCode={verifyCode} />
   }
 
   return <AuthedApp user={user} onSignOut={signOut} />
